@@ -1,0 +1,88 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: jd-skill-radar-latest-apk
+  cancel-in-progress: false
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Prepare Android SDK 35
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Assemble and verify signed APK
+        id: build
+        working-directory: android
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          count=0
+          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [[ -n "${!key}" ]]; then count=$((count + 1)); fi
+          done
+          case "$count" in
+            0) variant=debug; ./gradlew assembleDebug --no-daemon ;;
+            4)
+              variant=release
+              umask 077
+              export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/jd-radar-release.jks"
+              trap 'rm -f -- "$ANDROID_KEYSTORE_PATH"' EXIT
+              printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+              unset ANDROID_KEYSTORE_BASE64
+              ./gradlew assembleRelease --no-daemon
+              ;;
+            *) echo "::error::Release signing is incomplete. Set all four Android signing secrets or none."; exit 1 ;;
+          esac
+          apk="app/build/outputs/apk/$variant/app-$variant.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk"
+          cp "$apk" "$GITHUB_WORKSPACE/jd-skill-radar-android.apk"
+          echo "variant=$variant" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jd-skill-radar-android
+          path: jd-skill-radar-android.apk
+          if-no-files-found: error
+      - name: Publish direct APK download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VARIANT: ${{ steps.build.outputs.variant }}
+        run: |
+          set -euo pipefail
+          file=jd-skill-radar-android.apk
+          notes="Build $GITHUB_RUN_NUMBER ($VARIANT) · $GITHUB_SHA · SHA256: $(sha256sum "$file" | cut -d' ' -f1)"
+          if gh release view latest-apk >/dev/null 2>&1; then
+            gh release upload latest-apk "$file" --clobber
+            gh release edit latest-apk --title latest-apk --notes "$notes"
+          else
+            gh release create latest-apk "$file" --target "$GITHUB_SHA" --title latest-apk --notes "$notes"
+          fi
+          echo "[Download APK]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/latest-apk/$file)" >> "$GITHUB_STEP_SUMMARY"

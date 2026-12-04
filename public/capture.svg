@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="108" viewBox="0 0 174 108" fill="none">
+  <g transform="rotate(-12 69 56)">
+    <rect x="34" y="20" width="66" height="73" rx="5" fill="#BED0EB"/>
+    <rect x="33" y="17" width="66" height="73" rx="5" fill="#E9F1FE" stroke="#9AB7E5" stroke-width="1.4"/>
+    <rect x="41" y="25" width="12" height="3" rx="1.5" fill="#7DA5E4"/>
+    <path d="M41 36h42m-42 6h26m-26 10h47m-47 5h39m-39 7h44" stroke="#ABC2E8" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="41" y="74" width="19" height="6" rx="2" fill="#D3E1F7"/>
+  </g>
+  <g transform="rotate(5 99 56)">
+    <rect x="67" y="15" width="69" height="82" rx="5" fill="#A9C0E650"/>
+    <rect x="65" y="12" width="69" height="82" rx="5" fill="#FFF" stroke="#89AADE" stroke-width="1.5"/>
+    <path d="M70 12.7h59a4.3 4.3 0 0 1 4.3 4.3v7.5H65.7V17a4.3 4.3 0 0 1 4.3-4.3Z" fill="#E0ECFF"/>
+    <path d="M72 18.5h13" stroke="#5386D9" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="127.5" cy="18.5" r="1.3" fill="#7A9AC9"/>
+    <text x="71.5" y="38" fill="#294466" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700">前端开发</text>
+    <text x="72" y="48" fill="#087E7A" font-family="system-ui, sans-serif" font-size="6.8" font-weight="700">18–26K</text>
+    <path d="M72.5 55.5h53" stroke="#D7E2F1"/>
+    <path d="M73 62h45m-45 6h52m-52 6h35" stroke="#B5C7DF" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="72" y="81" width="19" height="6" rx="2" fill="#E3EDFD"/>
+    <rect x="94" y="81" width="15" height="6" rx="2" fill="#D9F2EE"/>
+  </g>
+  <path d="M22 32V21a3 3 0 0 1 3-3h11m103-7h10a3 3 0 0 1 3 3v11M22 82v10a3 3 0 0 0 3 3h11m102 3h11a3 3 0 0 0 3-3V85" stroke="#336DE4" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M17 56h11m119 0h10" stroke="#76A2F0" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
