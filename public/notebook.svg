@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 156" fill="none">
+  <path d="M34 134h148m6 0h8" stroke="#aebac6" stroke-width="1.5" stroke-linecap="round"/>
+  <g transform="rotate(-8 113 79)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 37a5 5 0 0 1 5-5h40l8 8h45a6 6 0 0 1 6 6v77H57z" fill="#426acb" stroke="#334f8c" stroke-width="2"/>
+    <path d="m73 37 71-8 9 83-71 7z" fill="#d9e5ec" stroke="#536b80" stroke-width="1.5"/>
+    <path d="m86 29 66 2-2 85-67-2z" fill="#fffdf5" stroke="#526779" stroke-width="1.8"/>
+    <path d="m96 43 28 1m-28 7 38 1m-38 7 18 1" stroke="#a1aeb7" stroke-width="2"/>
+    <path d="m130 30 11 .3-.5 19.5-5.3-4.3-5.6 3.8z" fill="#d67d66"/>
+    <path d="M50 57a5 5 0 0 1 5-5h37l9 8h57a5 5 0 0 1 5 6l-6 57a5 5 0 0 1-5 5H60a6 6 0 0 1-6-5z" fill="#7293d8" stroke="#344e83" stroke-width="2.4"/>
+    <path d="m56 61 5 59h87" stroke="#aec7f1" stroke-width="1.7"/>
+    <rect x="77" y="78" width="53" height="23" rx="2" fill="#faf7e9" stroke="#516790" stroke-width="1.4"/>
+    <path d="M85 86h27m-27 7h16" stroke="#7e90a3" stroke-width="2"/>
+    <path d="m145 104 14-1-1 16-6-3-7 4z" fill="#ce755c" stroke="#8e594b" stroke-width="1.3"/>
+  </g>
+  <path d="m40 54-6-5m13-3-2-7m130 46 6-3" stroke="#93a3ac" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
